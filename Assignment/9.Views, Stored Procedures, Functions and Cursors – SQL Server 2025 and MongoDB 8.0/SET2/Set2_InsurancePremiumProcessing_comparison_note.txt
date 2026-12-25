@@ -1,0 +1,41 @@
+SET 2 – INSURANCE PREMIUM PROCESSING
+Comparison: Cursor-Based vs Set-Based Approach
+
+1. Cursor-Based Approach
+The cursor selects active policies whose premium due date has passed. It processes each policy individually, changes its status to 'Lapsed', and inserts a corresponding record into the StatusLog table.
+
+Advantages:
+- Processes each overdue policy one at a time.
+- Allows individual actions to be performed for each policy.
+- Useful when different policies require different row-level processing.
+
+Disadvantages:
+- Requires cursor commands such as DECLARE, OPEN, FETCH, CLOSE and DEALLOCATE.
+- Requires more code.
+- Can be slower when many policies need to be updated.
+
+2. Set-Based Approach
+The set-based approach uses INSERT...SELECT to log all qualifying policies and a single UPDATE statement to change their statuses to 'Lapsed'.
+
+Advantages:
+- Processes all qualifying policies together.
+- Requires fewer statements and is easier to maintain.
+- Usually performs better for larger datasets.
+
+Disadvantages:
+- Less suitable when each policy needs a different individual action.
+
+3. Comparison
+
+Cursor:
+- Processing: One policy at a time.
+- Status update: Performed for each fetched policy.
+- Logging: One log row inserted per iteration.
+- Performance: Usually slower for larger datasets.
+
+Set-Based:
+- Processing: All matching policies together.
+- Status update: One UPDATE statement.
+- Logging: One INSERT...SELECT statement.
+- Performance: Usually faster for larger datasets.
+

@@ -1,0 +1,32 @@
+Set 2, Task 4 : Show what happens with nested/recursive triggers and how to prevent loops.
+
+1. Nested Triggers
+A nested trigger occurs when one trigger activates another trigger.
+Example:
+An UPDATE operation is performed on the Accounts table.
+The first trigger inserts a record into the AccountActivity table.
+This insertion activates the second trigger.
+The second trigger inserts a record into the ActivityLog table.
+Result: One trigger activates another trigger, creating multiple levels of execution.
+
+2. Recursive Triggers
+A recursive trigger occurs when a trigger activates itself again, directly or indirectly.
+Example:
+An UPDATE operation is performed on the TriggerTest table.
+The trigger increases the CounterValue.
+This update activates the same trigger again.
+The process repeats until the counter reaches 5.
+Result: The counter reaches 5 through repeated trigger execution.
+
+3. Problems Caused by Triggers
+
+Triggers may execute multiple times and increase database processing time.
+Recursive triggers can create unwanted execution loops.
+Nested triggers can make debugging and maintenance difficult.
+Excessive trigger execution may affect database performance.
+
+4. Methods to Prevent Trigger Loops
+Method 1 – Disable Recursive Triggers
+Method 2 – Use Conditions
+Method 3 – Use TRIGGER_NESTLEVEL()
+

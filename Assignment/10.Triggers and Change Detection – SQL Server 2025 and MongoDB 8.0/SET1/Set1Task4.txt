@@ -1,0 +1,24 @@
+SET 1, TASK 4: List two risks of the trigger approach (hidden logic, cascading) and describe one case where application code is better.
+
+1. Hidden Logic
+- Triggers execute automatically when INSERT, UPDATE or DELETE operations occur.
+- Developers may not know that additional operations are happening in the background.
+- This can make debugging and maintenance difficult.
+- For example, updating a product price may automatically insert records into the audit table without the developer explicitly calling the audit code.
+
+2. Cascading Triggers
+- One trigger may perform another database operation that activates another trigger.
+- This can cause multiple triggers to execute one after another.
+- It can increase processing time and make the application difficult to understand.
+- For example, updating a product price activates an audit trigger, and another trigger on the audit table may perform additional operations.
+
+Application code is better when business logic is complex and requires user interaction, external API calls or detailed error messages.
+Example: Suppose a retailer wants to approve a price reduction before changing a product's selling price.
+The application can:
+1. Display the current price and proposed price.
+2. Ask the manager for approval.
+3. Validate the proposed price.
+4. Update the product price after approval.
+5. Display a success or error message.
+This process is better handled by application code because it involves user interaction and approval workflows.
+

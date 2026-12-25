@@ -1,0 +1,40 @@
+SET 1 – RETAIL ORDER FULFILMENT
+Comparison: Cursor-Based vs Set-Based Approach
+
+1. Cursor-Based Approach
+The cursor processes pending orders one row at a time. In this assignment, it checks each pending order that is older than three days and inserts a follow-up record into the FollowUps table.
+
+Advantages:
+- Processes each qualifying order individually.
+- Useful when each row needs separate processing or different logic.
+
+Disadvantages:
+- Requires cursor commands such as DECLARE, OPEN, FETCH, CLOSE and DEALLOCATE.
+- Takes more code to write and maintain.
+- Can be slower when processing a large number of records because rows are handled one by one.
+
+2. Set-Based Approach
+The set-based approach uses one INSERT...SELECT statement to insert follow-up records for all qualifying orders. A NOT EXISTS condition prevents duplicate follow-up records.
+
+Advantages:
+- Processes all qualifying orders together.
+- Requires less code and is easier to maintain.
+- Usually performs better for multiple records.
+
+Disadvantages:
+- Less suitable when every row requires substantially different processing.
+
+3. Comparison
+
+Cursor:
+- Processing: One row at a time.
+- Code: More complex.
+- Performance: Usually slower for larger datasets.
+- Best suited for: Row-by-row processing.
+
+Set-Based:
+- Processing: Multiple rows in one statement.
+- Code: Simpler.
+- Performance: Usually faster for larger datasets.
+- Best suited for: Bulk data operations.
+

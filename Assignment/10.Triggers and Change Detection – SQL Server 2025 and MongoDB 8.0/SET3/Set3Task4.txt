@@ -1,0 +1,34 @@
+Set 3, Task 4:  Written Justification 
+
+1. When is a Database Constraint Better Than a Trigger?
+
+A database constraint is better when the rule is simple and applies to individual rows.
+
+For example:
+- A ward's bed capacity should not be negative. A CHECK constraint can enforce this.
+- WardID in the Admissions table must refer to an existing ward. A FOREIGN KEY constraint can enforce this.
+- Important columns should not contain NULL values. A NOT NULL constraint can enforce this.
+
+However, a CHECK constraint cannot directly count the number of admitted patients in another table. Therefore, it is not suitable for checking whether the total number of admitted patients exceeds a ward's bed capacity.
+
+2. When is a Stored Procedure Better Than a Trigger?
+
+A stored procedure is better when the hospital wants all admissions to follow a controlled process.
+
+For example, a stored procedure can:
+- Check the current number of admitted patients in a ward.
+- Compare the count with the ward's bed capacity.
+- Insert the admission only when a bed is available.
+- Return a meaningful success or failure message.
+- Use transactions and appropriate locking to help prevent two simultaneous admissions from taking the last available bed.
+
+A stored procedure provides a clear and controlled admission process. However, users should not be allowed to bypass it by directly inserting records into the Admissions table. Appropriate permissions are needed.
+
+3. When is a Trigger Better?
+
+A trigger is useful when the hospital wants the capacity rule to apply automatically whenever records are inserted into the Admissions table.
+
+It works even when an application or user directly performs an INSERT, rather than calling a stored procedure.
+
+However, triggers can make database operations harder to understand and debug. The capacity check must also be designed carefully to handle simultaneous admissions.
+

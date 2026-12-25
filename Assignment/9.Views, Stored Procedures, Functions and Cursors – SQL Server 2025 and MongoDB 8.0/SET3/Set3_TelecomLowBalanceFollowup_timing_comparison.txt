@@ -1,0 +1,34 @@
+SET 3 – TELECOM LOW-BALANCE FOLLOW-UP
+Timing Comparison: Cursor vs Set-Based INSERT
+
+Objective
+Compare the execution time of inserting low-balance notifications using a cursor and a set-based INSERT...SELECT statement.
+
+1. Cursor-Based Approach
+The cursor selects subscribers whose balance is below 50 currency units. It processes each subscriber one at a time and inserts a notification row into NotificationLog.
+
+2. Set-Based Approach
+The set-based approach uses one INSERT...SELECT statement to insert notifications for all subscribers whose balance is below 50 currency units.
+
+3. Actual Execution-Time Results
+
+Fill in the values from the Messages tab in SQL Server Management Studio after running each test.
+
+Approach              CPU Time             Elapsed Time
+Cursor                __________ ms        __________ ms
+Set-Based             __________ ms        __________ ms
+
+4. Comparison
+
+Cursor:
+- Processes subscribers one by one.
+- Uses DECLARE, OPEN, FETCH, CLOSE and DEALLOCATE.
+- Requires more code.
+- Can have additional processing overhead for larger datasets.
+
+Set-Based:
+- Inserts notifications for all matching subscribers in one statement.
+- Uses INSERT...SELECT.
+- Requires less code.
+- Usually performs better for larger datasets.
+
